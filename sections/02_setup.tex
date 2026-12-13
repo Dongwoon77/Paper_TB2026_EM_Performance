@@ -1,0 +1,257 @@
+\section{Experimental setup}
+\label{sec:setup}
+
+The experimental setup consists of the H8 beam line, the DRC modules, the
+auxiliary detectors, and the readout and data acquisition (DAQ) system.
+The DRC modules measure the energy of the incident positrons, the auxiliary
+detectors provide the trigger and assist particle identification (PID), and the
+readout and DAQ system digitize and record the detector signals.
+
+\subsection{H8 beam line}
+\label{sec:beamline}
+
+The experiment was conducted at the H8 beam line in the CERN North
+Area~\cite{Banerjee2021}.
+Figure~\ref{fig:beamline} shows the experimental beam context:
+panel~(a) is a schematic overview of the CERN accelerator complex, and
+panel~(b) shows the North Area beam lines with the H8 line used in this work
+highlighted.
+The beam originated from the Super Proton Synchrotron (SPS).
+A primary proton beam with an energy of 450\,GeV is extracted from the SPS and
+directed to the CERN North Area.
+In the North Area, this primary beam is split into three, each directed onto
+different particle production targets: T2, T4, and T6.
+After striking one of these targets, secondary beams containing various types of
+particles are generated.
+The H2 and H4 beam lines originate from the T2 target, while H6 and H8 originate
+from the T4 target.
+By using additional targets, beam line magnets, and momentum slits, the secondary
+beam can be filtered to isolate a specific type of particle within a selected
+energy range~\cite{Gatignon2020}.
+The beam particles were not delivered continuously but were provided according to
+the bunch structure of the SPS accelerator cycle.
+For example, during a 48-second repetition period, the beam was delivered in
+spills lasting approximately 4.8 or 9.6\,s.
+The type and energy of the beam used for the test beam are explained in
+Section~\ref{sec:data}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapter2/cern_north_area_overview.png}
+  \caption{(a)~Schematic overview of the CERN accelerator complex.
+  The SPS supplies the North Area test beams.
+  (b)~Schematic layout of the North Area beam lines.
+  The primary SPS proton beam is directed to the T2, T4, and T6 targets;
+  H8 originates from T4.
+  The DRC test setup used in this work is indicated on the H8 line in EHN1.}
+  \label{fig:beamline}
+\end{figure}
+
+\subsection{Detector setup}
+\label{sec:detector}
+
+\subsubsection{Dual-readout calorimeter modules}
+\label{sec:drc}
+
+The Dual-Readout Calorimeter (DRC) modules are installed in the experimental hall
+of the H8 beam line at EHN1-H8C.
+They are mounted on a table that can be rotated and translated vertically and
+horizontally to adjust the beam impact point.
+The DRC consists of nine modules (M1--M9), each with a cross section of
+$93\,\mathrm{mm}\times 100\,\mathrm{mm}$ and a length of 2.5\,m.
+When all modules are assembled, the full detector corresponds to approximately
+10 nuclear interaction lengths and provides approximately 92\% lateral
+containment for EM showers.
+The module and tower dimensions are shown in Figure~\ref{fig:drc-dim}.
+Each module is divided into four towers (T1--T4).
+Each tower is built from four stacks of skiving-fin heat-sink (SFHS) copper
+blocks, with 30 optical-fiber layers inserted into the gaps of the SFHS copper.
+Figure~\ref{fig:drc-struc} shows the internal structure of a module.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapter2/drc_dimensions_abc.png}
+  \caption{(a)~3D model of the fully assembled DRC module with an aluminum frame and
+  dark housing.
+  (b)~Upstream-side view of the DRC module.
+  (c)~Dimensions of the full module and an individual tower.}
+  \label{fig:drc-dim}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/chapter2/drc_structure_ab.png}
+  \caption{(a)~A module is divided into four towers, and each tower consists of
+  four stacks.
+  (b)~Four scintillating fibers and four $\check{C}$erenkov fibers are assembled
+  alternately with seven copper wires to form one layer.
+  Thirty layers are inserted into the gaps of each stack.}
+  \label{fig:drc-struc}
+\end{figure}
+
+Each module is divided into four towers, and each tower consists of four SFHS
+copper stacks.
+Each fiber layer consists of four scintillating (Sc) fibers~\cite{KurarayPSF} and
+four \v{C}erenkov ($\check{C}$) fibers~\cite{SK40}, arranged alternately together
+with seven copper wires.
+Thirty such layers are inserted into the gaps of each stack.
+The Sc and $\check{C}$ fibers are thus embedded in the gaps of the SFHS copper
+absorber, forming a sampling structure in which the copper provides the passive
+absorber and the fibers provide the active readout.
+The $\check{C}$ fibers are clear plastic optical fibers (SK-40), while the Sc fibers
+are plastic scintillating fibers (SCSF-78).
+Both fiber types have a diameter of 1\,mm.
+Table~\ref{tab:fibers} summarizes the fiber specifications used in the DRC modules.
+Because the two fiber types produce different signals, two separate readout
+channels are connected to each tower.
+
+\input{tables/tab_fibers}
+For each tower, the Sc and $\check{C}$ fibers are bundled separately by type.
+The photodetector readout of these bundles is described in
+Section~\ref{sec:daq}.
+In this paper, the EM performance is measured using the responses of all DRC
+modules and towers.
+The calibration and analysis procedures are described in
+Section~\ref{sec:analysis}.
+
+\subsubsection{Auxiliary detectors}
+\label{sec:aux}
+
+A set of auxiliary detectors is installed along with the DRC modules in the
+EHN1-H8C experimental hall.
+These detectors include delay wire chambers (DWCs), plastic scintillator trigger
+detectors (T1, T2, and Veto), \v{C}erenkov counters (CC1 and CC2), a
+preshower detector (PS), leakage counters (LCs), and a muon counter (MC).
+They are used to form the trigger, measure the beam position, and identify
+incident particles for the EM analysis.
+The overall layout is shown in Figure~\ref{fig:geo}.
+A photograph of the DWCs, trigger scintillation detectors, PS, and module is
+shown in Figure~\ref{fig:dwc_ps}, and photographs of the \v{C}erenkov counters,
+LCs, and MC are shown in Figure~\ref{fig:aux_photos}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/chapter2/ExpHall_geometry.png}
+  \caption{Layout of the experimental setup with the auxiliary detectors.}
+  \label{fig:geo}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/chapter2/dwc_trigger_ps.jpg}
+  \caption{Photograph of the DWC, trigger scintillation detectors, PS, and
+  module used in this experiment.}
+  \label{fig:dwc_ps}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapter2/aux_photos_abc.png}
+  \caption{(a)~Photograph of the \v{C}erenkov counters (CC1 and CC2).
+  (b)~Photograph of the leakage counters (LCs) installed behind the DRC modules.
+  (c)~Photograph of the muon counter (MC).}
+  \label{fig:aux_photos}
+\end{figure}
+
+The DWCs are multi-wire proportional counters that measure the positions of
+incident beam particles in two dimensions, with a spatial resolution of
+0.2\,mm~\cite{Spanggaard1998}.
+Two DWCs are installed upstream of the DRC.
+
+Three plastic scintillator trigger detectors (T1, T2, and Veto) are installed
+between the two DWCs.
+T1 and T2 are scintillators with a thickness of 2.5\,mm, arranged in a crossed
+configuration with an active area of $4\times 4\,\mathrm{cm}^{2}$.
+The Veto scintillator has a circular hole with a radius of 1\,cm at the center.
+
+Two \v{C}erenkov counters, CC1 and CC2, are used for particle identification in
+the EM analysis.
+The counters are filled with carbon dioxide ($\mathrm{CO}_{2}$) gas, and the gas
+pressure is tuned according to the beam energy to discriminate positrons from
+hadron and muon contamination.
+Together with the PS, LCs, and MC, CC1 and CC2 are used to select a clean $e^+$
+sample.
+The detailed PID criteria are described in Section~\ref{sec:selection}.
+
+The PS is placed between DWC2 and the DRC.
+It consists of a 5\,mm-thick lead plate followed by a 5\,mm-thick plastic
+scintillator.
+Electrons and positrons initiate early showers in the lead and leave a large
+signal in the scintillator, whereas hadrons and muons typically leave a
+minimum-ionizing-particle (MIP) like response.
+The PS is therefore used, together with CC1, CC2, the LCs, and the MC, to
+identify incident $e^+$ candidates.
+
+Four leakage counters (LCs) are installed behind the DRC modules and serve the
+same role as the MC for rejecting muon contamination in the EM analysis.
+Each leakage counter consists of a
+$50\times 50\times 10\,\mathrm{cm}^{3}$ scintillator coupled to a photomultiplier
+tube.
+Events with a significant LC signal are rejected as muon contamination.
+
+The MC is installed further downstream of the DRC and is a scintillation detector
+with an area of $40\times 80\,\mathrm{cm}^{2}$ and a thickness of 3\,cm.
+It is located about 28.3\,m downstream from the DRC, after concrete blocks that
+absorb punch-through particles other than muons.
+Events with a significant MC signal are likewise rejected as muon contamination.
+
+\subsection{Readout and DAQ system}
+\label{sec:daq}
+
+The light from the DRC towers is read out by two types of photodetector,
+summarized in Table~\ref{tab:readout}.
+For each tower, the Sc and $\check{C}$ fiber bundles are coupled to the
+photodetectors with optical grease and cookies to improve optical contact and
+reduce attenuation at the fiber--readout interface.
+Square-shaped photomultiplier tubes (PMTs) are used for all towers except
+M5T3~\cite{HamamatsuR11265}.
+M5T3 is instrumented with microchannel-plate photomultiplier tubes
+(MCP-PMTs)~\cite{XP85012,XP85112}.
+On M5T3, the Sc and $\check{C}$ fibers are grouped in sets of eight fibers of
+the same type, and each group is connected to one MCP-PMT channel.
+On the scintillation channel, a Wratten number~12 optical
+filter~\cite{Wratten12} is inserted between the optical cookie and grease to
+reduce the Sc photon yield and avoid readout saturation.
+The readout systems produce analog signals proportional to the number of
+detected photons.
+
+\input{tables/tab_readout}
+
+The customized DAQ system, built by NOTICE Korea, digitizes and records the
+analog signals produced by the readout systems and the auxiliary detectors.
+This system consists of 13 DAQ boards and one Trigger Clock Board (TCB).
+It operates in conjunction with a DAQ control PC and a Nuclear Instrumentation
+Module (NIM) system for data acquisition.
+Figure~\ref{fig:daq} shows photographs of the DAQ and TCB boards and of the
+installed DAQ system.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapter2/daq_boards.png}
+  \caption{Photographs of (a)~a single DAQ board, (b)~the TCB board, and
+  (c)~the installed DAQ system.}
+  \label{fig:daq}
+\end{figure}
+
+Each DAQ board has 32 channels.
+With a total of 13 DAQ boards, the system can process a total of 416 channels.
+The DAQ digitizes the analogue signal using the Domino Ring Sampler 4 (DRS4)
+chip~\cite{DRS4}.
+The DRS4 chip digitizes 1\,V into 4096 ADC counts (12-bit) with 1024 time bins
+(10-bit).
+All 1024 ADC counts are recorded per event during the data taking.
+All DAQ boards are connected to the TCB board.
+
+The NIM system is used to create the trigger logic signal.
+The signals from all three trigger detectors (T1, T2, and Veto) are combined in
+this unit, and the trigger logic signal is produced if both T1 and T2 send a
+signal while the Veto does not
+$((\mathrm{T1}\&\mathrm{T2})\&\overline{\mathrm{Veto}})$.
+Once the trigger is fired, it is sent to the TCB board.
+
+The TCB board controls the data-taking process by synchronizing the multiple DAQ
+boards.
+When a trigger signal arrives at the TCB board, all connected DAQ boards
+simultaneously begin recording and digitizing the incoming detector signals.
+The DAQ PC controls the DAQ system using customized software.
+The data recorded by the DAQ system is transferred to the DAQ PC.

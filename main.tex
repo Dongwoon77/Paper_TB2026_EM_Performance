@@ -1,0 +1,98 @@
+%% TB2026 EM Performance paper
+%% Compile: latexmk -pdf main.tex
+%% Journal target: Journal of Subatomic Particles and Cosmology (Elsevier)
+\documentclass[preprint,12pt,3p,times]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\journal{Journal of Subatomic Particles and Cosmology}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Force exactly two title lines (default \Large wraps the first line).
+\title{\texorpdfstring{%
+\large Electromagnetic performance of a copper-based dual-readout calorimeter\\[0.4em]
+from the 2026 CERN test beam for future $e^+e^-$ colliders%
+}{Electromagnetic performance of a copper-based dual-readout calorimeter from the 2026 CERN test beam for future e+e- colliders}}
+
+%% Author list adapted from the 2025 draft skeleton; update before submission.
+\author[knu]{Hyeonseok Do}
+\author[knu]{Gyeongmo Kim}
+\author[knu]{Junghyun Lee}
+\author[knu]{Eun Jeon}
+\author[knu]{Sehwook Lee}
+\author[cau]{Kyeongpil Lee}
+\author[uos]{Ucheol Jeon}
+\author[uos]{Dohun Gwon}
+\author[uos]{Hyokyu Choi}
+\author[uos]{Jason Lee}
+\author[yonsei]{Guk Cho}
+\author[yonsei]{Yun Eo}
+\author[yonsei]{Kyuyeong Hwang}
+\author[yonsei]{Haeun Jang}
+\author[yonsei]{Seoyun Jang}
+\author[yonsei]{Dongwoon Kim}
+\author[yonsei]{Sungwon Kim}
+\author[yonsei]{Jiyeon Kim}
+\author[yonsei]{Hwidong Yoo}
+\author[gwnu]{Geunpil An}
+\author[gwnu]{Jinryong Jeong}
+\author[gwnu]{Minsuk Kim}
+
+\address[knu]{Department of Physics, Kyungpook National University, Daegu, Republic of Korea}
+\address[cau]{Department of Physics, Chung-Ang University, Seoul, Republic of Korea}
+\address[uos]{Department of Physics, University of Seoul, Seoul, Republic of Korea}
+\address[yonsei]{Department of Physics, Yonsei University, Seoul, Republic of Korea}
+\address[gwnu]{Department of Physics, Gangneung-Wonju National University, Gangneung, Republic of Korea}
+
+\begin{abstract}
+High-energy physics experiments at future $e^+e^-$ colliders (e.g., FCC-ee and CEPC)
+require precise energy measurements.
+The Dual-Readout Calorimeter (DRC) is proposed as one of the calorimeter candidates
+for these future colliders.
+Using both scintillation and \v{C}erenkov light signals, the DRC is anticipated to
+deliver excellent performance for measuring the energy of both electromagnetic and
+hadronic processes.
+The Korea DRC Collaboration has constructed two 2.5\,m copper-plate modules with two
+optical-fiber types.
+These DRC modules were tested with positron beams of 6--120\,GeV at the H8
+beamline of the CERN Super Proton Synchrotron in the 2026 test-beam campaign,
+using a customized DAQ system with Domino Ring Sampler 4 chips.
+This paper presents the measured electromagnetic energy linearity, resolution,
+and response uniformity of the DRC.
+The energy response is linear within $\pm 2\%$ over 10--120\,GeV.
+The combined $\mathrm{Sc}+\check{C}$ channel yields the best energy resolution,
+with a noise term of $0.504\,\mathrm{GeV}$, a stochastic term of 12.7\%, and a
+constant term of 2.3\%.
+An 80\,GeV position scan over the M5 module shows cell-to-cell response
+variations of 6.7\% ($\check{C}$) and 8.5\% (Sc) in
+$5\,\mathrm{mm}\times 5\,\mathrm{mm}$ bins with the MCP-PMT single-channel
+reconstruction.
+\end{abstract}
+
+\begin{keyword}
+Dual-readout calorimeter \sep Calorimetry \sep CERN \sep Future $e^+e^-$ collider \sep
+DRS4 \sep Test beam \sep Electromagnetic energy resolution \sep Uniformity
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_setup}
+\input{sections/03_analysis}
+\input{sections/04_results}
+\input{sections/05_summary}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

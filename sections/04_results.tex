@@ -1,0 +1,275 @@
+\section{Results}
+\label{sec:results}
+
+The calibrated DRC is used to measure the EM energy performance with
+6--120\,GeV $e^+$ beams.
+This section presents the energy linearity and resolution for the $\check{C}$,
+Sc, and combined ($\mathrm{Sc}+\check{C}$) channels, obtained from a
+$3\times 3$ tower sum centered on M5T2, consistent with the calibration
+described in Section~\ref{sec:calibration}.
+The response uniformity of the DRC towers is discussed separately.
+
+\subsection{EM energy performance}
+\label{sec:em-results}
+
+The EM energy performance is measured with $e^+$ beams at
+6, 10, 20, 30, 40, 60, 80, 100, and 120\,GeV, with the beam directed at the
+center of M5T2.
+For each beam energy, the calibrated $3\times 3$ tower-sum energy distribution
+is fitted with a Gaussian function.
+The energy response is defined as the ratio of the fitted mean to the beam
+energy, $\langle E\rangle/E_{\mathrm{beam}}$, and the energy resolution as
+$\sigma/E$, where $\sigma$ is the standard deviation of the fit and $E$ is the
+fitted mean.
+An example of the fitted energy distribution is shown in
+Figure~\ref{fig:energy-dist}.
+
+The $\check{C}$ and Sc fibers provide two independent sampling structures
+within the same calorimeter volume.
+Because the two fiber types sample the shower independently, their energy
+measurements are statistically uncorrelated.
+The $\mathrm{Sc}+\check{C}$ channel is obtained by summing the calibrated
+$\check{C}$ and Sc energies on an event-by-event basis; the corresponding
+response is defined as
+$(\mathrm{Sc}+\check{C})/(2E_{\mathrm{beam}})$.
+Combining the two signals exploits their statistical independence and yields a
+narrower energy distribution than either channel alone.
+In the following, all three channels are presented separately so that the
+individual sampling properties as well as the gain from their combination can
+be assessed.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Energy_Distribution_40GeV_C.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Energy_Distribution_40GeV_S.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (c)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Energy_Distribution_40GeV_Comb.png}
+\end{minipage}
+\caption{Example of the measured energy distribution fitted with a Gaussian
+function for 40\,GeV positrons in the (a)~$\check{C}$, (b)~Sc, and
+(c)~$\mathrm{Sc}+\check{C}$ channels, reconstructed from the $3\times 3$
+tower sum centered on M5T2.}
+\label{fig:energy-dist}
+\end{figure}
+
+\paragraph{Energy linearity.}
+The reconstructed energy of a calorimeter should be proportional to the
+incident beam energy, so that the energy response remains constant across the
+measured range.
+Figure~\ref{fig:linearity} shows the energy response as a function of beam
+energy for the $\check{C}$, Sc, and $\mathrm{Sc}+\check{C}$ channels.
+The orange band indicates the $\pm 2\%$ range around the
+$\mathrm{Sc}+\check{C}$ response at 40\,GeV.
+From 10\,GeV to 120\,GeV, the responses of all three channels stay within this
+$\pm 2\%$ level.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/chapter4/Energy_Linearity.png}
+\caption{Energy response $\langle E\rangle/E_{\mathrm{beam}}$ as a function of
+incident $e^+$ beam energy for the $\check{C}$, Sc, and $\mathrm{Sc}+\check{C}$
+channels, reconstructed from the $3\times 3$ tower sum centered on M5T2.
+The orange band indicates the $\pm 2\%$ range around the
+$\mathrm{Sc}+\check{C}$ response at 40\,GeV.}
+\label{fig:linearity}
+\end{figure}
+
+\paragraph{Energy resolution.}
+The EM energy resolution of a sampling calorimeter is commonly parameterized
+as~\cite{Wigmans2000}
+\begin{equation}
+\frac{\sigma}{E} = \frac{\alpha}{\sqrt{E}} \oplus \beta,
+\label{eq:resolution}
+\end{equation}
+where $\alpha$ is the stochastic term and $\beta$ is the constant term.
+The stochastic term is driven by sampling fluctuations and the photostatistics
+of the light yield, while the constant term represents residual effects such as
+the impact-point dependence of the response.
+To account for electronic noise and other contributions that scale as $1/E$,
+the resolution is also parameterized with an additional noise term,
+\begin{equation}
+\frac{\sigma}{E} = \frac{N}{E} \oplus \frac{S}{\sqrt{E}} \oplus C,
+\label{eq:resolution_noise}
+\end{equation}
+where $N$, $S$, and $C$ are the noise, stochastic, and constant terms,
+respectively.
+Figure~\ref{fig:resolution} shows the measured resolution for the three
+channels, together with fits to Equations~\eqref{eq:resolution}
+and~\eqref{eq:resolution_noise}.
+The fitted parameters are summarized in Table~\ref{tab:resolution}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Energy_Resolution.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Energy_Resolution_Advanced.png}
+\end{minipage}
+\caption{EM energy resolution for the $\check{C}$, Sc, and
+$\mathrm{Sc}+\check{C}$ channels from the $3\times 3$ tower sum centered on
+M5T2.
+(a)~$\sigma/E$ as a function of $1/\sqrt{E}$, with fits to
+Equation~\eqref{eq:resolution}.
+(b)~$\sigma/E$ as a function of beam energy, with fits to
+Equation~\eqref{eq:resolution_noise} including the noise term.}
+\label{fig:resolution}
+\end{figure}
+
+\input{tables/tab_resolution}
+
+The Sc channel shows a lower stochastic term than the $\check{C}$ channel.
+The $\check{C}$ channel responds only to relativistic charged particles, while
+the Sc channel produces scintillation light from a broader set of shower
+particles, resulting in a higher light yield.
+Because the stochastic term depends strongly on the light-yield fluctuations
+($\sigma_{ly}$), the Sc channel is expected to show a lower stochastic term
+than the $\check{C}$ channel~\cite{Akchurin2014EM,Lee2018DREAM}, consistent with
+these measurements.
+
+The fitted constant terms are small for all channels.
+The best energy resolution is achieved by the combined channel
+($\mathrm{Sc}+\check{C}$), with a stochastic term of 19.2\% and a constant term
+of 0.5\% in the two-parameter fit.
+This improvement reflects the independent sampling of the two fiber types:
+combining the $\check{C}$ and Sc signals reduces the relative contribution of
+sampling fluctuations.
+Results at some energy points can show larger fluctuations, which may originate
+from limited statistics or residual beam-purity effects at individual energy
+settings.
+
+When the noise term is included
+(Equation~\eqref{eq:resolution_noise} and Fig.~\ref{fig:resolution}(b)),
+part of the low-energy degradation is absorbed into $N$, and the fitted
+stochastic terms decrease accordingly.
+For the combined channel the fit gives
+$N = 0.504\,\mathrm{GeV}$, a stochastic term of 12.7\%, and a constant term of
+2.3\%.
+The corresponding noise terms for the $\check{C}$ and Sc channels are
+$0.660\,\mathrm{GeV}$ and $0.568\,\mathrm{GeV}$, respectively.
+The ordering among channels remains the same as in the two-parameter fit:
+the Sc channel has a smaller stochastic term than the $\check{C}$ channel, and
+the combined channel provides the best resolution.
+
+\subsection{Uniformity and response}
+\label{sec:uniformity}
+
+Response uniformity is important for a fiber calorimeter.
+The collimated core of EM showers means that a small number of fibers can
+contribute disproportionately to the signal, making the response sensitive to
+the exact impact point~\cite{Lee2018DREAM}.
+Variations in fiber quality, fiber-end polishing, and photocathode response
+across the tower face can also introduce position-dependent non-uniformities.
+
+The response uniformity is measured with an 80\,GeV $e^+$ beam by scanning the
+beam across the M5 module face.
+Twenty-one stage positions cover the four towers of M5 (centers, boundaries,
+and the common corner of M5T1--M5T4).
+At each stage setting, the impact position is reconstructed event by event
+with DWC2, and the local DWC maps from the different stage positions are
+combined into a single global map using the known stage offsets.
+Events are selected with the DWC correlation cut and the PS, CC, and MC
+requirements described in Section~\ref{sec:analysis}; the LC veto is not
+applied for the uniformity sample.
+The calibrated energy is reconstructed as a full nine-module sum, using the
+same 40\,GeV equalization and scale factors as in Section~\ref{sec:calibration}.
+Two reconstructions of the M5T3 contribution are compared: the MCP-PMT
+summation channel and the equalized MCP-PMT single-channel sum.
+
+Figure~\ref{fig:uniformity-map-sum} shows the position-dependent mean
+responses obtained with the MCP-PMT summation channel on M5T3, binned in
+$5\,\mathrm{mm}\times 5\,\mathrm{mm}$ cells.
+The corresponding cell-mean distribution is shown in
+Figure~\ref{fig:uniformity-cellmean-sum}.
+The ratio of the standard deviation to the mean is 6.9\% for the $\check{C}$
+channel and 10.8\% for the Sc channel.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Uniformity_SumCh_Response_C_5mm.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Uniformity_SumCh_Response_S_5mm.png}
+\end{minipage}
+\caption{Position-dependent mean energy response for an 80\,GeV $e^+$
+uniformity scan of the M5 module, reconstructed with the full nine-module sum
+using the MCP-PMT summation channel on M5T3.
+(a)~$\check{C}$ channel.
+(b)~Sc channel.
+The maps are shown in $5\,\mathrm{mm}\times 5\,\mathrm{mm}$ bins; red markers
+indicate the stage-scan positions.}
+\label{fig:uniformity-map-sum}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/chapter4/Uniformity_SumCh_CellMean_CS.png}
+\caption{Distribution of $5\,\mathrm{mm}\times 5\,\mathrm{mm}$ cell-mean
+energies for the $\check{C}$ (blue) and Sc (red) channels from the MCP-PMT
+summation-channel reconstruction in Figure~\ref{fig:uniformity-map-sum}.
+The ratio of the standard deviation to the mean is 6.9\% ($\check{C}$) and
+10.8\% (Sc).}
+\label{fig:uniformity-cellmean-sum}
+\end{figure}
+
+The same scan is then reconstructed with the equalized MCP-PMT single-channel
+sum on M5T3.
+Figures~\ref{fig:uniformity-map-single} and~\ref{fig:uniformity-cellmean-single}
+show the corresponding response maps and cell-mean distributions.
+In the summation-channel Sc map
+(Fig.~\ref{fig:uniformity-map-sum}(b)), a localized hotspot appears in the M5T3
+region.
+This feature is absent in the single-channel reconstruction
+(Fig.~\ref{fig:uniformity-map-single}(b)), indicating that the hotspot is an
+artifact of the summed MCP-PMT readout rather than a true position-dependent
+response of the calorimeter.
+With the finer single-channel measurement the central M5 region is relatively
+flat, while the response decreases toward tower boundaries and the edges of the
+scanned area.
+The StdDev/mean ratios are 6.7\% ($\check{C}$) and 8.5\% (Sc), comparable to
+the summation-channel result for $\check{C}$ and improved for Sc, consistent
+with the removal of the Sc hotspot.
+The cell-mean statistics for both reconstructions are summarized in
+Table~\ref{tab:uniformity}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Uniformity_Single_Response_C_5mm.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter4/Uniformity_Single_Response_S_5mm.png}
+\end{minipage}
+\caption{Same as Figure~\ref{fig:uniformity-map-sum}, but with the M5T3
+contribution reconstructed from the equalized MCP-PMT single-channel sum.
+(a)~$\check{C}$ channel.
+(b)~Sc channel.}
+\label{fig:uniformity-map-single}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/chapter4/Uniformity_Single_CellMean_CS.png}
+\caption{Distribution of $5\,\mathrm{mm}\times 5\,\mathrm{mm}$ cell-mean
+energies for the $\check{C}$ (blue) and Sc (red) channels from the MCP-PMT
+single-channel reconstruction in Figure~\ref{fig:uniformity-map-single}.
+The ratio of the standard deviation to the mean is 6.7\% ($\check{C}$) and
+8.5\% (Sc).}
+\label{fig:uniformity-cellmean-single}
+\end{figure}
+
+\input{tables/tab_uniformity}

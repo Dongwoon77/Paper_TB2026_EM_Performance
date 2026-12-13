@@ -1,0 +1,272 @@
+\section{Experimental data and analysis method}
+\label{sec:analysis}
+
+This section describes the recorded data set and the analysis used to extract
+the EM energy performance, including event selection, calibration, and the
+measurement of linearity, resolution, and response uniformity.
+
+\subsection{Experimental data}
+\label{sec:data}
+
+Test-beam data were acquired at the CERN SPS H8 beam line from
+27~July to 3~August~2026, using positron beams with energies from
+6\,GeV to 120\,GeV.
+Commissioning runs for tower position finding, readout voltage optimization,
+and detector calibration precede the physics data-taking; these procedures
+follow those described in Ref.~\cite{Cho2025JSPC}.
+Tower calibration was performed with a 40\,GeV $e^+$ beam.
+A total of approximately 17 million events were recorded.
+
+The recorded DRS4 waveforms are converted offline into the integrated ADC count
+($\mathrm{intADC}$) for each readout channel, which serves as the input for all
+subsequent analyses.
+The peak ADC count ($\mathrm{peakADC}$), defined as the difference between the
+pedestal and the minimum ADC value at the signal peak, is used for the readout
+operating-voltage scan.
+The $\mathrm{intADC}$ is defined as the area between the pedestal level and the
+signal waveform, which is analogous to integrated charge.
+
+\subsection{Event selection}
+\label{sec:selection}
+
+Event selection consists of two parts: geometrical acceptance and particle
+identification (PID).
+The Veto and the two DWCs are used to accept only particles incident on the DRC,
+while the PS, CC1, CC2, the LCs, and the MC are used for PID.
+The PID chain differs between the tower-calibration runs and the EM physics
+runs.
+
+To ensure that the beam is incident on the DRC, geometrical-acceptance selection
+is essential.
+The Veto rejects poorly collimated particles that miss its central hole.
+Even after the Veto selection, some events may still miss the DRC because of a
+tilt relative to the beam axis.
+The DWCs measure the beam position upstream of the DRC, and events with a
+position difference between DWC1 and DWC2 larger than 4\,mm in either axis are
+rejected.
+In addition, for the EM physics analysis only, both DWC1 and DWC2 positions are
+required to lie within $\pm 5\,\mathrm{mm}$ of the beam center.
+This absolute position cut is not applied in the tower-calibration selection.
+Figure~\ref{fig:dwc-corr} shows the DWC1--DWC2 correlation before and after the
+correlation cut for a 40\,GeV EM physics run.
+Figure~\ref{fig:dwc-pos} shows the corresponding DWC1 and DWC2 beam positions
+before the DWC cuts, after the correlation cut, and after the
+$\pm 5\,\mathrm{mm}$ beam-spot cut.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC_x_corr_0.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC_y_corr_0.png}
+\end{minipage}\\[0.8em]
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (c)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC_x_corr_1.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (d)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC_y_corr_1.png}
+\end{minipage}
+\caption{DWC1--DWC2 position correlation for a 40\,GeV $e^+$ EM physics run.
+(a)~$X$ correlation before the correlation cut.
+(b)~$Y$ correlation before the correlation cut.
+(c)~$X$ correlation after the DWC correlation cut.
+(d)~$Y$ correlation after the DWC correlation cut.}
+\label{fig:dwc-corr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC1_pos_0.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC1_pos_1.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (c)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC1_pos_2.png}
+\end{minipage}\\[0.8em]
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (d)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC2_pos_0.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (e)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC2_pos_1.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (f)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/DWC2_pos_2.png}
+\end{minipage}
+\caption{DWC beam positions for a 40\,GeV $e^+$ EM physics run.
+(a)--(c)~DWC1 before the DWC cuts, after the correlation cut, and after the
+beam-spot cut.
+(d)--(f)~Corresponding DWC2 distributions.}
+\label{fig:dwc-pos}
+\end{figure}
+
+Since the H8 secondary beam contains a mixture of positrons, muons, and hadrons,
+PID is required to select a clean $e^+$ sample.
+After the DWC selection, the tower-calibration runs apply the PS and MC
+selections, whereas the EM physics runs apply the PS, CC1, CC2, MC, and LC
+selections in that order.
+
+In both cases, the PS provides the primary $e^+$ selection.
+Muons and hadrons typically leave a MIP-like response in the PS scintillator,
+whereas positrons initiate early showers in the lead plate and produce a much
+larger signal.
+Events with a PS $\mathrm{peakADC}$ larger than 600 are retained.
+
+For the EM physics runs, CC1 and CC2 are applied after the PS.
+The $\mathrm{CO}_{2}$ gas pressure in the counters is tuned according to the beam
+energy so that positrons emit \v{C}erenkov light while heavier particles at the
+same momentum remain below threshold.
+Positron candidates are required to have CC1 and CC2 $\mathrm{peakADC}$ values
+larger than 80 and 210, respectively.
+
+Muon contamination is rejected with the MC in both PID chains, and additionally
+with the four LCs in the EM physics runs.
+The LCs are installed behind the DRC modules and tag penetrating particles
+downstream of the calorimeter.
+The MC is located farther downstream after concrete blocks that absorb
+punch-through particles other than muons.
+In both the calibration and EM physics selections, events with an MC
+$\mathrm{peakADC}$ larger than 30 are rejected.
+In the EM physics selection, each of the four LCs is required separately to
+have $\mathrm{peakADC}$ no larger than 20; an event is rejected if any LC
+exceeds this threshold.
+Figure~\ref{fig:pid-em} shows the PS, CC1, CC2, MC, and LC $\mathrm{peakADC}$
+distributions for a 40\,GeV $e^+$ EM physics run, with the selection thresholds
+indicated.
+Figure~\ref{fig:pid-energy} shows the corresponding $\check{C}$ and Sc energy
+distributions before and after the full PID selection, in which contributions
+from the pedestal and other particles are strongly suppressed.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/ps_peakadc.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/cc1_peakadc.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (c)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/cc2_peakadc.png}
+\end{minipage}\\[0.8em]
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (d)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/lc_peakadc.png}
+\end{minipage}\hspace{0.02\linewidth}
+\begin{minipage}[t]{0.32\linewidth}
+  \raggedright (e)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/mc_peakadc.png}
+\end{minipage}
+\caption{Particle identification for a 40\,GeV $e^+$ EM physics run.
+(a)~PS, (b)~CC1, and (c)~CC2 $\mathrm{peakADC}$ distributions after the preceding
+selections; events above the dashed line are retained as $e^+$ candidates.
+(d)~Four LC $\mathrm{peakADC}$ distributions overlaid, and (e)~MC
+$\mathrm{peakADC}$ distribution; events above the dashed line are rejected as
+muon contamination.}
+\label{fig:pid-em}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/c_energy_pid.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/s_energy_pid.png}
+\end{minipage}
+\caption{DRC energy distributions for a 40\,GeV $e^+$ EM physics run before and
+after the PID selection.
+(a)~$\check{C}$ channel and (b)~Sc channel.}
+\label{fig:pid-energy}
+\end{figure}
+
+\subsection{Detector calibration}
+\label{sec:calibration}
+
+The calibration of the DRC is essential to translate the $\mathrm{intADC}$ into
+the actual energy.
+The calibration is done by two steps.
+First, the $\mathrm{intADC}$ responses of each tower, obtained using the
+40\,GeV $e^+$ beam, are equalized.
+Second, a scale factor is applied so that the reconstructed energy peak matches
+the 40\,GeV beam energy.
+
+The equalization step matches the $\mathrm{intADC}$ responses of different towers
+and converts them into energy units.
+For each tower, the $\mathrm{intADC}$ is measured using the runs taken with a
+40\,GeV $e^+$ beam steered to the center of the tower.
+The equalization constant of the tower is calculated as
+$c_{\mathrm{eq}} = 40\,\mathrm{GeV}/\langle\mathrm{intADC}\rangle$,
+where $\langle\mathrm{intADC}\rangle$ is the histogram mean of the
+$\mathrm{intADC}$ distribution after the tower-calibration PID selection.
+Multiplying $c_{\mathrm{eq}}$ by the $\mathrm{intADC}$ gives the response of the
+corresponding tower in energy units.
+Figure~\ref{fig:equalization} shows an example for the M5T2 tower:
+the $\check{C}$ and Sc $\mathrm{intADC}$ distributions before equalization,
+and the same distributions after applying $c_{\mathrm{eq}}$.
+
+After equalization, the energy is reconstructed as a $3\times 3$ tower sum of
+$(\mathrm{intADC}\times c_{\mathrm{eq}})$ centered on the beam impact tower.
+The $3\times 3$ tower sum is chosen to collect the bulk of the EM shower while
+avoiding noise contributions from more distant outer towers.
+A global scale factor is then determined for each of the $\check{C}$ and Sc
+channels by fitting the equalized $3\times 3$ tower-sum energy distribution for a
+40\,GeV $e^+$ run and defining
+$s = 40\,\mathrm{GeV}/E_{\mathrm{fit}}$,
+where $E_{\mathrm{fit}}$ is the mean of the fitted peak.
+Multiplying $s$ by the equalized energy brings the reconstructed energy peak
+to 40\,GeV.
+Figure~\ref{fig:scale-factor} shows the $3\times 3$ tower-sum $\check{C}$ and Sc
+energy distributions before and after applying the scale factor.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/eq_before.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/eq_after.png}
+\end{minipage}
+\caption{Example of the equalization procedure for M5T2 with a 40\,GeV $e^+$
+beam directed at the tower center.
+(a)~$\check{C}$ and Sc $\mathrm{intADC}$ distributions before equalization.
+(b)~Same distributions after applying $c_{\mathrm{eq}}=40\,\mathrm{GeV}/
+\langle\mathrm{intADC}\rangle$.}
+\label{fig:equalization}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (a)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/sf_before.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedright (b)\\[0.2em]
+  \includegraphics[width=\linewidth]{figures/chapter3/sf_after.png}
+\end{minipage}
+\caption{Scale-factor determination for the $3\times 3$ tower-sum energy at
+40\,GeV.
+(a)~$\check{C}$ and Sc distributions before applying the scale factor.
+(b)~Same distributions after applying $s = 40\,\mathrm{GeV}/E_{\mathrm{fit}}$.}
+\label{fig:scale-factor}
+\end{figure}
+
