@@ -5,6 +5,7 @@
 *.fls
 *.log
 *.out
+*.spl
 *.synctex.gz
 *.toc
 *.lof
@@ -17,3 +18,4 @@
 *.bak
 *-blx.bib
 .DS_Store
+figures/_extract/
